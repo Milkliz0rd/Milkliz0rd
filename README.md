@@ -1,6 +1,6 @@
 <!-- Fichier généré par scripts/build.mjs : modifie profile.config.json, pas ce README. -->
 
-<img src="./profile/generated/header.svg?v=f0eda425" width="100%" alt="Alexandre Morozoff — Développeur fullstack, orienté architecture logicielle.">
+<img src="./profile/generated/header.svg?v=ca44b285" width="100%" alt="Alexandre Morozoff — Développeur fullstack, orienté architecture logicielle.">
 
 <img src="./profile/generated/journey.svg?v=a3015535" width="100%" alt="Parcours : Restauration (avant), Dev web · Bac+3 (reconversion), Alternance OSOL (2025 → 2028), Master ADL (→ 2028)">
 
@@ -12,7 +12,7 @@
 
 <a href="https://github.com/Milkliz0rd?tab=repositories"><img src="./profile/generated/more-repos.svg?v=53fa41bf" width="100%" alt="Autres dépôts : coffee-shop-M1-ADL, Café et pizzeria en design patterns : Decorator, Factory."></a>
 
-<a href="https://github.com/Milkliz0rd"><img src="./profile/generated/activity.svg?v=a714b70f" width="100%" alt="Activité GitHub : en attente de la première mise à jour automatique."></a>
+<a href="https://github.com/Milkliz0rd"><img src="./profile/generated/activity.svg?v=cf55cb6f" width="100%" alt="Activité GitHub : 743 contributions sur un an, série en cours de 1 jours, meilleure série de 6 jours. Mis à jour le 2026-11-30."></a>
 
 <img src="./profile/generated/outside-heading.svg?v=5cc8513e" width="100%" alt="Quand l’écran s’éteint.">
 
