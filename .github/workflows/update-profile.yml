@@ -1,0 +1,43 @@
+name: Mise à jour du profil
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'   # chaque jour à 04:17 UTC
+  push:
+    branches: [main]
+    paths:
+      - profile.config.json
+      - scripts/**
+      - profile/fonts/**
+      - .github/workflows/update-profile.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Statistiques GitHub
+        run: node scripts/stats.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Génération des cartes et du README
+        run: node scripts/build.mjs
+      - name: Commit des fichiers générés
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md profile/generated profile/stats.json 2>/dev/null || git add README.md profile/generated
+          git diff --cached --quiet && exit 0
+          git commit -m 'chore: mise à jour du profil'
+          git push

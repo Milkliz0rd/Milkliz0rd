@@ -1,0 +1,103 @@
+{
+  "github": {
+    "username": "Milkliz0rd"
+  },
+  "identity": {
+    "firstName": "Alexandre",
+    "lastName": "Morozoff",
+    "kicker": "milkliz0rd / profil",
+    "tags": "backend · fullstack · archi",
+    "title": "Développeur fullstack, orienté architecture logicielle.",
+    "now": "Alternant @ OSOL · Master ADL"
+  },
+  "terminal": {
+    "title": "~/alexandre — zsh",
+    "lines": [
+      { "cmd": "whoami" },
+      { "out": "alexandre · dev fullstack" },
+      { "cmd": "cat parcours.log" },
+      { "out": "restauration -> code", "tone": "accent2" },
+      { "cmd": "git checkout -b master-adl" },
+      { "out": "Switched to a new branch 'master-adl'", "tone": "muted" }
+    ]
+  },
+  "journey": {
+    "label": "01 / parcours",
+    "title": "Des coups de feu aux mises en prod.",
+    "steps": [
+      { "when": "avant", "title": "Restauration", "text": "Le rush, le service, l’équipe." },
+      { "when": "reconversion", "title": "Dev web · Bac+3", "text": "Retour aux études, cap sur le code." },
+      { "when": "2025 → 2028", "title": "Alternance OSOL", "text": "Appli, backend, appui DevOps." },
+      { "when": "→ 2028", "title": "Master ADL", "text": "Architecture durable du logiciel.", "highlight": true }
+    ],
+    "current": 2
+  },
+  "stack": {
+    "label": "02 / stack",
+    "title": "Ce que j’ai sous la main.",
+    "rows": [
+      { "label": "au quotidien", "tone": "accent", "items": ["Laravel", "PHP", "MySQL", "Docker", "Vue.js", "Git"] },
+      { "label": "en ce moment", "tone": "accent2", "items": ["Java", "Spring Boot", "Angular", "TypeScript", "Clean Architecture"] },
+      { "label": "dans le viseur", "tone": "muted", "items": ["Kubernetes", "Scaleway"] }
+    ]
+  },
+  "projects": {
+    "label": "03 / projets",
+    "title": "Ce que je construis.",
+    "featured": [
+      {
+        "category": "projet perso",
+        "name": "Portfolio",
+        "description": "Mené comme un vrai produit : user stories, charte graphique, contrat d’API, tests e2e et accessibilité.",
+        "stack": "Angular · Spring Boot · Java 25",
+        "url": "https://github.com/Milkliz0rd/Portfolio",
+        "cta": "Voir le code"
+      },
+      {
+        "category": "master adl · m1",
+        "name": "Parking",
+        "description": "Réservation de places de parking en Clean Architecture : use cases, entités, value objects, presenters.",
+        "stack": "PHP · Clean Architecture",
+        "url": "https://github.com/Milkliz0rd/parking_clean-archi_coda-M1-ADL",
+        "cta": "Voir le code"
+      }
+    ],
+    "more": [
+      {
+        "name": "coffee-shop-M1-ADL",
+        "description": "Café et pizzeria en design patterns : Decorator, Factory.",
+        "language": "Java",
+        "url": "https://github.com/Milkliz0rd/coffee-shop-M1-ADL"
+      }
+    ],
+    "allReposLabel": "Tous les dépôts"
+  },
+  "activity": {
+    "label": "04 / activité",
+    "title": "Côté GitHub."
+  },
+  "outside": {
+    "label": "05 / hors du code",
+    "title": "Quand l’écran s’éteint.",
+    "cards": [
+      { "id": "cards", "category": "jeu de cartes", "title": "Magic: The Gathering", "text": "Deckbuilding, collection et soirées de jeu." },
+      { "id": "xp", "category": "mmo", "title": "World of Warcraft", "text": "Joueur, et assez curieux pour coder mes propres outils." }
+    ]
+  },
+  "links": [
+    { "label": "Portfolio", "url": "https://www.alexandre-morozoff-dev.fr", "primary": true },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/alexandre-morozoff-4b1386337" }
+  ],
+  "theme": {
+    "bg": "#070C0C",
+    "surface": "#0F1616",
+    "raised": "#172121",
+    "border": "#2A3939",
+    "text": "#EEF5F5",
+    "text2": "#A9BDBE",
+    "muted": "#97A9AB",
+    "accent": "#3FD4C8",
+    "accent2": "#FFB59E",
+    "onAccent": "#04201E"
+  }
+}
