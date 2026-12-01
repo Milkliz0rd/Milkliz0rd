@@ -2,86 +2,101 @@
   "github": {
     "username": "Milkliz0rd"
   },
+  "locale": "en-US",
+  "labels": {
+    "now": "right now",
+    "publicRepos": "public repos",
+    "contributionsYear": "contributions · 1 yr",
+    "commitsYear": "commits · 1 yr",
+    "currentStreak": "current streak",
+    "longestStreak": "longest streak",
+    "day": " day",
+    "days": " days",
+    "updated": "updated",
+    "autoUpdate": "updates daily",
+    "languagesPending": "Languages: filled in on the first GitHub Actions run.",
+    "moreTitle": "also on my github"
+  },
   "identity": {
     "firstName": "Alexandre",
     "lastName": "Morozoff",
-    "kicker": "milkliz0rd / profil",
-    "tags": "backend · fullstack · archi",
-    "title": "Développeur fullstack, orienté architecture logicielle.",
-    "now": "Alternant @ OSOL · Master ADL"
+    "kicker": "milkliz0rd / profile",
+    "tags": "backend · fullstack · architecture",
+    "title": "Fullstack developer focused on software architecture.",
+    "now": "Apprentice dev @ OSOL · ADL Master's"
   },
   "terminal": {
     "title": "~/alexandre — zsh",
     "lines": [
       { "cmd": "whoami" },
-      { "out": "alexandre · dev fullstack" },
-      { "cmd": "cat parcours.log" },
-      { "out": "restauration -> code", "tone": "accent2" },
+      { "out": "alexandre · fullstack dev" },
+      { "cmd": "cat journey.log" },
+      { "out": "restaurants -> code", "tone": "accent2" },
       { "cmd": "git checkout -b master-adl" },
       { "out": "Switched to a new branch 'master-adl'", "tone": "muted" }
     ]
   },
   "journey": {
-    "label": "01 / parcours",
-    "title": "Des coups de feu aux mises en prod.",
+    "label": "01 / journey",
+    "title": "From dinner rush to production.",
     "steps": [
-      { "when": "avant", "title": "Restauration", "text": "Le rush, le service, l’équipe." },
-      { "when": "reconversion", "title": "Dev web · Bac+3", "text": "Retour aux études, cap sur le code." },
-      { "when": "2025 → 2028", "title": "Alternance OSOL", "text": "Appli, backend, appui DevOps." },
-      { "when": "→ 2028", "title": "Master ADL", "text": "Architecture durable du logiciel.", "highlight": true }
+      { "when": "before", "title": "Hospitality", "text": "Rush hours, service, teamwork." },
+      { "when": "career switch", "title": "Web dev · Bachelor's", "text": "Back to school, all in on code." },
+      { "when": "2025 → 2028", "title": "OSOL apprenticeship", "text": "App, backend, DevOps support." },
+      { "when": "→ 2028", "title": "ADL Master's", "text": "Sustainable software architecture.", "highlight": true }
     ],
     "current": 2
   },
   "stack": {
     "label": "02 / stack",
-    "title": "Ce que j’ai sous la main.",
+    "title": "Tools of the trade.",
     "rows": [
-      { "label": "au quotidien", "tone": "accent", "items": ["Laravel", "PHP", "MySQL", "Docker", "Vue.js", "Git"] },
-      { "label": "en ce moment", "tone": "accent2", "items": ["Java", "Spring Boot", "Angular", "TypeScript", "Clean Architecture"] },
-      { "label": "dans le viseur", "tone": "muted", "items": ["Kubernetes", "Scaleway"] }
+      { "label": "daily drivers", "tone": "accent", "items": ["Laravel", "PHP", "MySQL", "Docker", "Vue.js", "Git"] },
+      { "label": "learning now", "tone": "accent2", "items": ["Java", "Spring Boot", "Angular", "TypeScript", "Clean Architecture"] },
+      { "label": "on the radar", "tone": "muted", "items": ["Kubernetes", "Scaleway"] }
     ]
   },
   "projects": {
-    "label": "03 / projets",
-    "title": "Ce que je construis.",
+    "label": "03 / projects",
+    "title": "Things I build.",
     "featured": [
       {
-        "category": "projet perso",
+        "category": "side project",
         "name": "Portfolio",
-        "description": "Mené comme un vrai produit : user stories, charte graphique, contrat d’API, tests e2e et accessibilité.",
+        "description": "Built like a real product: user stories, design system, API contract, e2e and accessibility tests.",
         "stack": "Angular · Spring Boot · Java 25",
         "url": "https://github.com/Milkliz0rd/Portfolio",
-        "cta": "Voir le code"
+        "cta": "View code"
       },
       {
-        "category": "master adl · m1",
+        "category": "adl master's · m1",
         "name": "Parking",
-        "description": "Réservation de places de parking en Clean Architecture : use cases, entités, value objects, presenters.",
+        "description": "Parking spot booking in Clean Architecture: use cases, entities, value objects, presenters.",
         "stack": "PHP · Clean Architecture",
         "url": "https://github.com/Milkliz0rd/parking_clean-archi_coda-M1-ADL",
-        "cta": "Voir le code"
+        "cta": "View code"
       }
     ],
     "more": [
       {
         "name": "coffee-shop-M1-ADL",
-        "description": "Café et pizzeria en design patterns : Decorator, Factory.",
+        "description": "Café and pizzeria built on design patterns: Decorator, Factory.",
         "language": "Java",
         "url": "https://github.com/Milkliz0rd/coffee-shop-M1-ADL"
       }
     ],
-    "allReposLabel": "Tous les dépôts"
+    "allReposLabel": "All repositories"
   },
   "activity": {
-    "label": "04 / activité",
-    "title": "Côté GitHub."
+    "label": "04 / activity",
+    "title": "GitHub, by the numbers."
   },
   "outside": {
-    "label": "05 / hors du code",
-    "title": "Quand l’écran s’éteint.",
+    "label": "05 / off the clock",
+    "title": "When the screen goes dark.",
     "cards": [
-      { "id": "cards", "category": "jeu de cartes", "title": "Magic: The Gathering", "text": "Deckbuilding, collection et soirées de jeu." },
-      { "id": "xp", "category": "mmo", "title": "World of Warcraft", "text": "Joueur, et assez curieux pour coder mes propres outils." }
+      { "id": "cards", "category": "card game", "title": "Magic: The Gathering", "text": "Deckbuilding, collecting and game nights." },
+      { "id": "xp", "category": "mmo", "title": "World of Warcraft", "text": "Player, and curious enough to code my own tools." }
     ]
   },
   "links": [

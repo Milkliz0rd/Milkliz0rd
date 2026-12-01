@@ -23,7 +23,7 @@ La direction artistique reprend la charte de ton portfolio : palette Lagune, Bri
    git push -u origin main
    ```
 
-3. Onglet **Actions** du dépôt → « Mise à jour du profil » → **Run workflow**.
+3. Onglet **Actions** du dépôt → « Update profile » → **Run workflow**.
    Ce premier passage remplit les chiffres (contributions, séries, langages) et le mini-calendrier.
    Ensuite, l'Action tourne seule tous les jours à 04:17 UTC.
 
@@ -46,6 +46,7 @@ Quelques repères dans la config :
 | `projects.featured` / `projects.more` | Les deux cartes projets (cliquables) et la liste « Aussi sur mon GitHub » |
 | `outside.cards` | Les cartes « hors du code » ; `id: "cards"` ou `"xp"` ajoute une petite animation |
 | `links` | Les boutons du bas |
+| `locale` / `labels` | Format des nombres et libellés fixes des cartes (pour repasser en français : `"locale": "fr-FR"` et traduire `labels`) |
 | `theme` | Les couleurs |
 
 Les textes trop longs passent à la ligne tout seuls (mesure réelle des polices) ; le nom se réduit s'il ne tient pas.

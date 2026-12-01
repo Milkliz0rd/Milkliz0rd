@@ -14,6 +14,15 @@ const cfg = JSON.parse(read('profile.config.json'));
 const stats = existsSync(join(ROOT, 'profile/stats.json')) ? JSON.parse(read('profile/stats.json')) : null;
 const metrics = JSON.parse(read('profile/fonts/metrics.json'));
 const T = cfg.theme;
+const LOCALE = cfg.locale ?? 'en-US';
+// Libellés de l'interface ; profile.config.json > labels les remplace (ex. pour repasser en français).
+const L = {
+  now: 'right now', publicRepos: 'public repos', contributionsYear: 'contributions · 1 yr', commitsYear: 'commits · 1 yr',
+  currentStreak: 'current streak', longestStreak: 'longest streak', day: ' day', days: ' days',
+  updated: 'updated', autoUpdate: 'updates daily', languagesPending: 'Languages: filled in on the first GitHub Actions run.',
+  moreTitle: 'also on my github',
+  ...cfg.labels,
+};
 const USER = cfg.github.username;
 
 const W = 880;      // largeur des cartes pleine largeur
@@ -125,7 +134,9 @@ function sectionLabel(svg, x, y, str) {
 const arrow = (x, y, size, color) =>
   `<path transform="translate(${r(x)} ${r(y)}) scale(${r(size / 24 * 100) / 100})" d="M7 17L17 7M9 7h8v8" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
 
-const fmt = (n) => (n == null ? '—' : new Intl.NumberFormat('fr-FR').format(n).replace(/ | /g, ' '));
+const fmt = (n) => (n == null ? '—' : new Intl.NumberFormat(LOCALE).format(n).replace(/\u202f|\u00a0/g, ' '));
+const pct = (x) => new Intl.NumberFormat(LOCALE, { style: 'percent' }).format(x).replace(/\u202f|\u00a0/g, ' ');
+const dayUnit = (n) => (n == null ? '' : n === 1 ? L.day : L.days);
 
 // ---------------------------------------------------------------- cartes
 function header() {
@@ -221,9 +232,9 @@ function header() {
 
   // Bandeau du bas : statut + chiffres GitHub.
   const cols = [
-    { label: 'en ce moment', value: id.now, font: 'bold', size: 17 },
-    { label: 'repos publics', value: fmt(stats?.publicRepos), font: 'title', size: 30 },
-    { label: 'contributions · 1 an', value: fmt(stats?.contributions), font: 'title', size: 30 },
+    { label: L.now, value: id.now, font: 'bold', size: 17 },
+    { label: L.publicRepos, value: fmt(stats?.publicRepos), font: 'title', size: 30 },
+    { label: L.contributionsYear, value: fmt(stats?.contributions), font: 'title', size: 30 },
   ];
   // Colonnes calées à droite selon la largeur réelle des libellés.
   const colW2 = (c) => Math.max(measure(c.label.toUpperCase(), 'mono', 12, .16), measure(c.value, c.font, c.size));
@@ -250,7 +261,7 @@ function journey() {
   const textW = colW - 26;
   const bodies = j.steps.map((s) => wrap(s.text, 'text', 15, textW));
   const H = 232 + Math.max(...bodies.map((b) => b.length)) * 22 + 12;
-  const svg = new Svg(W, H, `Parcours : ${j.steps.map((s) => `${s.title} (${s.when})`).join(', ')}`);
+  const svg = new Svg(W, H, `${j.title} ${j.steps.map((s) => `${s.title} (${s.when})`).join(', ')}`);
   backdrop(svg, { halos: [{ x: W - 60, y: 10, r: 320, color: T.accent2, op: .14 }, { x: 40, y: H, r: 300, color: T.accent, op: .14 }] });
   svg.add(sectionLabel(svg, PAD, 44, j.label), `<g class="rise"${delay(.1)}>${svg.text(PAD - 1, 92, j.title, { font: 'title', size: 36, ls: -.03 })}</g>`);
 
@@ -311,7 +322,7 @@ function stack() {
     y += pillH + 22;
   }
   const H = y + 6;
-  const svg = new Svg(W, H, `Stack. ${s.rows.map((r) => `${r.label} : ${r.items.join(', ')}`).join('. ')}`);
+  const svg = new Svg(W, H, `${s.title} ${s.rows.map((r) => `${r.label}: ${r.items.join(', ')}`).join('. ')}`);
   backdrop(svg, { halos: [{ x: 60, y: 0, r: 340, color: T.accent, op: .16 }, { x: W, y: H, r: 300, color: T.accent2, op: .12 }] });
   svg.add(sectionLabel(svg, PAD, 44, s.label), `<g class="rise"${delay(.1)}>${svg.text(PAD - 1, 92, s.title, { font: 'title', size: 36, ls: -.03 })}</g>`);
   let k = 0;
@@ -349,7 +360,7 @@ function projectCards() {
   const H = 196 + Math.max(...prepared.map((x) => x.desc.length)) * 24 + 70;
   return prepared.map(({ p, desc }, i) => {
     const c = i % 2 ? T.accent2 : T.accent;
-    const svg = new Svg(HALF, H, `${p.name} : ${p.description} (${p.stack})`);
+    const svg = new Svg(HALF, H, `${p.name}: ${p.description} (${p.stack})`);
     backdrop(svg, { halos: [{ x: HALF - 20, y: 0, r: 260, color: c, op: .2 }] });
     const footY = H - 48;
     svg.add(
@@ -376,10 +387,10 @@ function moreRepos() {
   if (!list.length) return null;
   const rowH = 58;
   const H = 76 + list.length * rowH + 20;
-  const svg = new Svg(W, H, `Autres dépôts : ${list.map((p) => `${p.name}, ${p.description}`).join(' ; ')}`);
+  const svg = new Svg(W, H, `${L.moreTitle}: ${list.map((p) => `${p.name}, ${p.description}`).join('; ')}`);
   backdrop(svg, { halos: [{ x: W - 80, y: H / 2, r: 240, color: T.accent, op: .12 }] });
   svg.add(
-    `<g class="rise">${svg.text(PAD, 46, 'aussi sur mon github', { font: 'mono', size: 12, fill: T.muted, ls: .16, upper: true })}`,
+    `<g class="rise">${svg.text(PAD, 46, L.moreTitle, { font: 'mono', size: 12, fill: T.muted, ls: .16, upper: true })}`,
     svg.text(W - PAD - 22, 46, cfg.projects.allReposLabel, { font: 'bold', size: 15, fill: T.accent, anchor: 'end' }),
     arrow(W - PAD - 18, 31, 16, T.accent), `</g>`,
   );
@@ -404,17 +415,17 @@ function activity() {
   const a = cfg.activity;
   const H = 358;
   const svg = new Svg(W, H, stats
-    ? `Activité GitHub : ${stats.contributions} contributions sur un an, série en cours de ${stats.currentStreak} jours, meilleure série de ${stats.longestStreak} jours. Mis à jour le ${stats.updatedAt.slice(0, 10)}.`
-    : 'Activité GitHub : en attente de la première mise à jour automatique.');
+    ? `${a.title} ${L.contributionsYear}: ${stats.contributions}, ${L.commitsYear}: ${stats.commits}, ${L.currentStreak}: ${stats.currentStreak}${dayUnit(stats.currentStreak)}, ${L.longestStreak}: ${stats.longestStreak}${dayUnit(stats.longestStreak)} (${L.updated} ${stats.updatedAt.slice(0, 10)}).`
+    : `${a.title} ${L.autoUpdate}.`);
   backdrop(svg, { halos: [{ x: W - 120, y: 40, r: 340, color: T.accent, op: .16 }, { x: 0, y: H, r: 260, color: T.accent2, op: .1 }] });
   svg.add(sectionLabel(svg, PAD, 44, a.label), `<g class="rise"${delay(.1)}>${svg.text(PAD - 1, 92, a.title, { font: 'title', size: 36, ls: -.03 })}</g>`);
-  svg.add(svg.text(W - PAD, 44, stats ? `maj ${stats.updatedAt.slice(0, 10)}` : 'maj automatique quotidienne', { font: 'mono', size: 12, fill: T.muted, ls: .1, upper: true, anchor: 'end' }));
+  svg.add(svg.text(W - PAD, 44, stats ? `${L.updated} ${stats.updatedAt.slice(0, 10)}` : L.autoUpdate, { font: 'mono', size: 12, fill: T.muted, ls: .1, upper: true, anchor: 'end' }));
 
   const metricsList = [
-    ['contributions · 1 an', stats?.contributions],
-    ['commits · 1 an', stats?.commits],
-    ['série en cours', stats?.currentStreak, ' j'],
-    ['meilleure série', stats?.longestStreak, ' j'],
+    [L.contributionsYear, stats?.contributions],
+    [L.commitsYear, stats?.commits],
+    [L.currentStreak, stats?.currentStreak, dayUnit(stats?.currentStreak)],
+    [L.longestStreak, stats?.longestStreak, dayUnit(stats?.longestStreak)],
   ];
   metricsList.forEach(([label, v, unit], i) => {
     const x = PAD + (i % 2) * 210, y = 160 + Math.floor(i / 2) * 76;
@@ -464,13 +475,13 @@ function activity() {
     });
     svg.add('</g></g>');
     langs.forEach((l, i) => {
-      const txt = `${l.name} ${Math.round(l.share * 100)} %`;
+      const txt = `${l.name} ${pct(Math.round(l.share * 100) / 100)}`;
       svg.add(`<circle cx="${r(lx + 4)}" cy="${barY + 33}" r="4" fill="${palette[i]}"/>`, svg.text(lx + 14, barY + 38, txt, { font: 'mono', size: 13, fill: T.text2 }));
       lx += measure(txt, 'mono', 13) + 36;
     });
   } else {
     svg.add(`<rect x="${PAD}" y="${barY}" width="${barW}" height="8" rx="4" fill="${T.raised}"/>`,
-      svg.text(PAD, barY + 38, 'Langages : remplis au premier passage de GitHub Actions.', { font: 'mono', size: 13, fill: T.muted }));
+      svg.text(PAD, barY + 38, L.languagesPending, { font: 'mono', size: 13, fill: T.muted }));
   }
   return svg;
 }
@@ -505,7 +516,7 @@ function outsideCards() {
   const H = 176 + Math.max(...prepared.map((p) => p.body.length)) * 24 + 10;
   return prepared.map(({ c, body }, i) => {
     const col = i % 2 ? T.accent : T.accent2;
-    const svg = new Svg(HALF, H, `${c.title} : ${c.text}`);
+    const svg = new Svg(HALF, H, `${c.title}: ${c.text}`);
     backdrop(svg, { halos: [{ x: HALF, y: 0, r: 220, color: col, op: .16 }] });
     const ill = illustrations[c.id];
     if (ill) svg.add(`<g class="rise"${delay(.2)}>${ill(svg, HALF - 152 + (c.id === 'cards' ? 64 : 0), 26)}</g>`);
@@ -573,7 +584,7 @@ const pairs = (names, hrefs) => {
 
 const repos = `https://github.com/${USER}?tab=repositories`;
 const readme = [
-  `<!-- Fichier généré par scripts/build.mjs : modifie profile.config.json, pas ce README. -->`,
+  `<!-- Generated by scripts/build.mjs: edit profile.config.json, not this README. -->`,
   img('header'),
   img('journey'),
   img('stack'),
