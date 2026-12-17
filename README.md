@@ -12,7 +12,7 @@
 
 <a href="https://github.com/Milkliz0rd?tab=repositories"><img src="./profile/generated/more-repos.svg?v=0cbba4e2" width="100%" alt="also on my github: coffee-shop-M1-ADL, Café and pizzeria built on design patterns: Decorator, Factory."></a>
 
-<a href="https://github.com/Milkliz0rd"><img src="./profile/generated/activity.svg?v=d7fb2f19" width="100%" alt="GitHub, by the numbers. contributions · 1 yr: 761, commits · 1 yr: 530, current streak: 0 days, longest streak: 6 days (updated 2026-12-16)."></a>
+<a href="https://github.com/Milkliz0rd"><img src="./profile/generated/activity.svg?v=212a3443" width="100%" alt="GitHub, by the numbers. contributions · 1 yr: 761, commits · 1 yr: 530, current streak: 0 days, longest streak: 6 days (updated 2026-12-17)."></a>
 
 <img src="./profile/generated/outside-heading.svg?v=4d0dc0af" width="100%" alt="When the screen goes dark.">
 
